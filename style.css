@@ -1,0 +1,362 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #e6f6ff);
+    min-height: 100vh;
+    color: #65536b;
+    padding: 20px;
+}
+
+.app {
+    max-width: 430px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #e78eaf;
+}
+
+.profile {
+    border: none;
+    background: white;
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* GREETING */
+
+.greeting {
+    margin-bottom: 25px;
+}
+
+.date {
+    color: #a99aaf;
+    margin-bottom: 10px;
+}
+
+.greeting h1 {
+    font-size: 30px;
+    color: #d77fa5;
+    margin-bottom: 8px;
+}
+
+/* PROGRESS CARD */
+
+.progress-card {
+    background: white;
+    padding: 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(220, 160, 190, 0.15);
+}
+
+.progress-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.water-circle {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dff4ff, #f9dce9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.water-content span {
+    font-size: 30px;
+}
+
+.water-content h2 {
+    font-size: 35px;
+    color: #69b9df;
+}
+
+.water-content p {
+    font-size: 13px;
+    color: #93869a;
+}
+
+.progress-card h3 {
+    color: #e28bad;
+    margin-bottom: 10px;
+}
+
+.goal-text {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #f8e7ef;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #f4a6c4, #83d0ed);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.remaining {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #a99aaf;
+}
+
+/* ADD WATER */
+
+.add-water {
+    margin-top: 25px;
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.add-water h2 {
+    color: #d77fa5;
+    margin-bottom: 10px;
+}
+
+.add-water p {
+    color: #93869a;
+    margin-bottom: 20px;
+}
+
+.water-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.water-buttons button {
+    border: none;
+    background: #e4f5fc;
+    color: #55a9d0;
+    padding: 13px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.water-buttons button:hover {
+    background: #f7dce9;
+    color: #d77fa5;
+    transform: translateY(-3px);
+}
+
+/* CUSTOM WATER */
+
+.custom-water {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #f2dce8;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.custom-water input {
+    flex: 1;
+    width: 100%;
+}
+
+.custom-water button,
+.settings-card button,
+.reminder-settings button {
+    border: none;
+    background: #e99bb9;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* ENCOURAGEMENT */
+
+.encouragement {
+    margin-top: 20px;
+    padding: 18px;
+    background: #fff0f5;
+    border-radius: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.encouragement span {
+    font-size: 25px;
+}
+
+.encouragement p {
+    font-size: 14px;
+}
+
+/* HISTORY */
+
+.history-card,
+.reminder-card,
+.settings-card {
+    margin-top: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(220, 160, 190, 0.08);
+}
+
+.history-card h2,
+.reminder-card h2,
+.settings-card h2 {
+    color: #d77fa5;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f5faff;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.empty {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* REMINDERS */
+
+.reminder-card > p {
+    color: #93869a;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.toggle-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.toggle-label input {
+    width: 20px;
+    height: 20px;
+    accent-color: #e99bb9;
+}
+
+.reminder-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reminder-settings select {
+    width: 100%;
+}
+
+#reminderStatus {
+    margin-top: 15px;
+    color: #69b9df;
+    font-size: 13px;
+}
+
+/* SETTINGS */
+
+.settings-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.settings-card label {
+    font-size: 14px;
+}
+
+.settings-card input {
+    width: 100%;
+}
+
+.reset-button {
+    background: #f5dce7 !important;
+    color: #c66d91 !important;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-bottom: 20px;
+    font-size: 12px;
+    color: #a99aaf;
+    line-height: 2;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 350px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .water-buttons {
+        flex-wrap: wrap;
+    }
+
+    .greeting h1 {
+        font-size: 25px;
+    }
+
+    .water-circle {
+        width: 160px;
+        height: 160px;
+    }
+
+}
+```

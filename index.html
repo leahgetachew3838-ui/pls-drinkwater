@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8b8d0">
+
+    <title>PLS DRINK 💧</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<main class="app">
+
+    <header>
+        <div class="logo">💧 PLS DRINK</div>
+        <button class="profile" onclick="showSettings()">🎀</button>
+    </header>
+
+    <section class="greeting">
+        <p class="date" id="today"></p>
+        <h1>Hey, lovely! 💗</h1>
+        <p>It's time to take a little sip.</p>
+    </section>
+
+    <section class="progress-card">
+        <p class="progress-title">Your daily hydration</p>
+
+        <div class="water-circle">
+            <div class="water-content">
+                <span>💧</span>
+                <h2 id="amount">0</h2>
+                <p>ml consumed</p>
+            </div>
+        </div>
+
+        <h3 id="percentage">0% completed</h3>
+
+        <p class="goal-text">
+            Daily goal: <span id="goal">2000</span> ml
+        </p>
+
+        <div class="progress-bar">
+            <div id="progress"></div>
+        </div>
+
+        <p class="remaining" id="remaining">
+            2000 ml left to reach your goal!
+        </p>
+    </section>
+
+    <section class="add-water">
+        <h2>Time for a sip! 🫧</h2>
+        <p>How much water did you drink?</p>
+
+        <div class="water-buttons">
+            <button onclick="addWater(150)">+150 ml</button>
+            <button onclick="addWater(250)">+250 ml</button>
+            <button onclick="addWater(500)">+500 ml</button>
+        </div>
+
+        <div class="custom-water">
+            <input type="number" id="customAmount"
+                placeholder="Enter amount in ml" min="1" max="2000">
+            <button onclick="addCustomWater()">Add</button>
+        </div>
+    </section>
+
+    <section class="encouragement">
+        <span>🌷</span>
+        <p id="message">Little sips make a big difference!</p>
+    </section>
+
+    <section class="history-card">
+        <h2>Today's history 📖</h2>
+        <div id="history">
+            <p class="empty">No water recorded yet.</p>
+        </div>
+    </section>
+
+    <section class="reminder-card">
+        <h2>💗 Drinking reminders</h2>
+
+        <p>Let PLS DRINK remind you to stay hydrated.</p>
+
+        <label class="toggle-label">
+            Enable reminders
+            <input type="checkbox" id="reminderToggle">
+        </label>
+
+        <div class="reminder-settings">
+            <label for="interval">Remind me every:</label>
+
+            <select id="interval">
+                <option value="30">30 minutes</option>
+                <option value="60" selected>1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+            </select>
+
+            <button onclick="enableReminders()">
+                Save reminder settings
+            </button>
+        </div>
+
+        <p id="reminderStatus"></p>
+    </section>
+
+    <section class="settings-card" id="settings">
+        <h2>⚙️ Settings</h2>
+
+        <label for="goalInput">Daily water goal (ml)</label>
+
+        <input type="number" id="goalInput"
+            value="2000" min="250" max="10000">
+
+        <button onclick="changeGoal()">Save daily goal</button>
+
+        <button class="reset-button" onclick="resetProgress()">
+            Reset today's progress
+        </button>
+    </section>
+
+    <footer>
+        Made with 💗 for your hydration journey.
+        <p>PLS DRINK © 2026</p>
+    </footer>
+
+</main>
+
+<script src="./script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .then(() => console.log("PLS DRINK service worker registered!"))
+            .catch(error => console.error("Service worker error:", error));
+    });
+}
+</script>
+
+</body>
+</html>
